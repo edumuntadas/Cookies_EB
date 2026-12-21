@@ -13,6 +13,7 @@ defined( 'ABSPATH' ) || exit;
 <p>Revisa la portada i les últimes pàgines i entrades publicades buscant serveis coneguts.</p>
 <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="cookieseb_scan">
+	<input type="hidden" name="return" value="<?php echo (int) $return; ?>">
 	<?php wp_nonce_field( 'cookieseb_scan' ); ?>
 	<?php submit_button( 'Analitza la web', 'secondary', 'submit', false ); ?>
 </form>

@@ -21,6 +21,7 @@ class Cookies_EB_Admin {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_init', array( $this, 'register' ) );
 		add_action( 'admin_post_cookieseb_scan', array( $this, 'handle_scan' ) );
+		add_action( 'admin_post_cookieseb_wizard', array( 'Cookies_EB_Wizard', 'handle' ) );
 	}
 
 	/**
@@ -28,6 +29,8 @@ class Cookies_EB_Admin {
 	 */
 	public function menu() {
 		add_menu_page( 'Cookies_EB', 'Cookies_EB', self::CAPABILITY, 'cookies-eb', array( $this, 'render' ), 'dashicons-shield', 82 );
+		add_submenu_page( 'cookies-eb', 'Configuració', 'Configuració', self::CAPABILITY, 'cookies-eb', array( $this, 'render' ) );
+		add_submenu_page( 'cookies-eb', 'Assistent de configuració', 'Assistent', self::CAPABILITY, 'cookies-eb-wizard', array( 'Cookies_EB_Wizard', 'render' ) );
 	}
 
 	/**
@@ -46,7 +49,8 @@ class Cookies_EB_Admin {
 		}
 		check_admin_referer( 'cookieseb_scan' );
 		set_transient( 'cookieseb_scan_' . get_current_user_id(), Cookies_EB_Scanner::run(), HOUR_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'admin.php?page=cookies-eb' ) );
+		$step = isset( $_POST['return'] ) ? absint( $_POST['return'] ) : 0;
+		wp_safe_redirect( $step ? Cookies_EB_Wizard::url( $step ) : admin_url( 'admin.php?page=cookies-eb' ) );
 		exit;
 	}
 
@@ -97,6 +101,7 @@ class Cookies_EB_Admin {
 		<div class="wrap">
 			<h1><img src="<?php echo esc_url( COOKIESEB_URL . 'assets/icon.svg' ); ?>" alt="" width="48" height="48" style="vertical-align:middle;margin-right:10px">Cookies_EB</h1>
 			<?php settings_errors(); ?>
+			<p><a class="button button-primary" href="<?php echo esc_url( Cookies_EB_Wizard::url( 1 ) ); ?>">Assistent de configuració</a></p>
 			<p>Enganxa a cada categoria el codi que ha d'esperar el consentiment i <strong>treu-lo del lloc on el tinguis ara</strong> (tema o altres plugins). Si no, es continuarà carregant sense permís.</p>
 			<details class="card" style="max-width:900px">
 				<summary style="cursor:pointer;font-weight:600">Com es configura: quins codis hi van i on</summary>
@@ -124,6 +129,7 @@ class Cookies_EB_Admin {
 			<?php endif; ?>
 			<?php
 			$report = get_transient( 'cookieseb_scan_' . get_current_user_id() );
+			$return = 0;
 			require COOKIESEB_DIR . 'admin/scan.php';
 			?>
 			<form method="post" action="options.php">
