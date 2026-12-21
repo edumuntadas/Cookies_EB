@@ -20,6 +20,7 @@ class Cookies_EB_Admin {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_init', array( $this, 'register' ) );
+		add_action( 'admin_post_cookieseb_scan', array( $this, 'handle_scan' ) );
 	}
 
 	/**
@@ -34,6 +35,19 @@ class Cookies_EB_Admin {
 	 */
 	public function register() {
 		register_setting( 'cookieseb_group', Cookies_EB_Settings::OPTION, array( 'sanitize_callback' => array( 'Cookies_EB_Settings', 'sanitize' ) ) );
+	}
+
+	/**
+	 * Analitza la web i desa el resultat una hora.
+	 */
+	public function handle_scan() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( 'No tens permís.' );
+		}
+		check_admin_referer( 'cookieseb_scan' );
+		set_transient( 'cookieseb_scan_' . get_current_user_id(), Cookies_EB_Scanner::run(), HOUR_IN_SECONDS );
+		wp_safe_redirect( admin_url( 'admin.php?page=cookies-eb' ) );
+		exit;
 	}
 
 	/**
@@ -108,6 +122,10 @@ class Cookies_EB_Admin {
 			<?php if ( ! current_user_can( 'unfiltered_html' ) ) : ?>
 				<div class="notice notice-warning"><p>El teu usuari no pot editar els camps de codi.</p></div>
 			<?php endif; ?>
+			<?php
+			$report = get_transient( 'cookieseb_scan_' . get_current_user_id() );
+			require COOKIESEB_DIR . 'admin/scan.php';
+			?>
 			<form method="post" action="options.php">
 				<?php settings_fields( 'cookieseb_group' ); ?>
 

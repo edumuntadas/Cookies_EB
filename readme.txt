@@ -3,7 +3,7 @@ Contributors: eb
 Tags: cookies, rgpd, gdpr, consent
 Requires at least: 5.9
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,12 +35,17 @@ Per bloquejar un iframe posat a mà (YouTube, mapes...), fes servir data-cookies
 
 == Limitacions ==
 
-* No detecta cookies automàticament ni bloqueja el que carreguen altres plugins o el tema.
+* «Analitza la web» només busca serveis coneguts a l'HTML: no llista cookies ni veu el que
+  es carrega des del navegador (p. ex. des de Google Tag Manager).
+* No bloqueja el que carreguen altres plugins o el tema.
 * No desa cap registre dels consentiments al servidor.
 * Només s'esborren les cookies pròpies del lloc, no les de tercers.
 * El plugin no garanteix per si sol el compliment legal.
 
 == Changelog ==
+
+= 1.1.0 =
+* Botó «Analitza la web»: busca serveis coneguts a les pàgines del lloc.
 
 = 1.0.1 =
 * Instruccions de configuració a la pàgina del plugin.
