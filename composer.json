@@ -1,0 +1,16 @@
+{
+    "name": "eb/cookies-eb",
+    "description": "Plugin de WordPress: bàner de cookies que bloqueja els scripts fins que el visitant els accepta.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "yahnis-elsts/plugin-update-checker": "^5"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "7.4"
+        }
+    }
+}

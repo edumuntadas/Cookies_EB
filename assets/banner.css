@@ -1,0 +1,64 @@
+#cookies-eb {
+	position: fixed;
+	z-index: 999999;
+	box-sizing: border-box;
+	width: min(640px, calc(100vw - 24px));
+	max-height: calc(100vh - 24px);
+	overflow-y: auto;
+	left: 50%;
+	padding: 20px;
+	background: #fff;
+	color: #1f2937;
+	border: 1px solid #d1d5db;
+	border-radius: 10px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: left;
+}
+#cookies-eb.cookies-eb--bottom { bottom: 12px; transform: translateX(-50%); }
+#cookies-eb.cookies-eb--center { top: 50%; transform: translate(-50%, -50%); }
+#cookies-eb[hidden], #cookies-eb [hidden], .cookies-eb-floating[hidden] { display: none !important; }
+#cookies-eb p { margin: 0 0 12px; }
+#cookies-eb .cookies-eb-title { font-size: 18px; font-weight: 700; padding-right: 30px; }
+#cookies-eb a { color: var(--cookies-eb-color); text-decoration: underline; }
+#cookies-eb label { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; }
+#cookies-eb input { width: auto; margin: 5px 0 0; }
+#cookies-eb .cookies-eb-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+#cookies-eb .cookies-eb-buttons button {
+	flex: 1 1 140px;
+	margin: 0;
+	padding: 10px 14px;
+	font: inherit;
+	font-weight: 600;
+	background: var(--cookies-eb-color);
+	color: #fff;
+	border: 2px solid var(--cookies-eb-color);
+	border-radius: 6px;
+	cursor: pointer;
+}
+#cookies-eb .cookies-eb-close {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	padding: 4px 8px;
+	background: none;
+	border: 0;
+	color: #1f2937;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+}
+.cookies-eb-floating {
+	position: fixed;
+	z-index: 999998;
+	left: 12px;
+	bottom: 12px;
+	padding: 6px 12px;
+	background: #fff;
+	color: var(--cookies-eb-color);
+	border: 1px solid var(--cookies-eb-color);
+	border-radius: 20px;
+	font-size: 13px;
+	cursor: pointer;
+}
