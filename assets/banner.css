@@ -54,11 +54,18 @@
 	z-index: 999998;
 	left: 12px;
 	bottom: 12px;
-	padding: 6px 12px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	margin: 0;
+	padding: 0;
 	background: #fff;
-	color: var(--cookies-eb-color);
-	border: 1px solid var(--cookies-eb-color);
-	border-radius: 20px;
-	font-size: 13px;
+	border: 2px solid var(--cookies-eb-color);
+	border-radius: 50%;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 	cursor: pointer;
 }
+.cookies-eb-floating img { display: block; width: 28px; height: 28px; margin: 0; object-fit: contain; }

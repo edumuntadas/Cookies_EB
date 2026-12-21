@@ -47,6 +47,7 @@ class Cookies_EB_Settings {
 			'position'          => 'bottom',
 			'color'             => '#1d4ed8',
 			'floating'          => 1,
+			'button_image'      => '',
 			'version'           => 1,
 		);
 	}
@@ -105,6 +106,8 @@ class Cookies_EB_Settings {
 		$color           = isset( $input['color'] ) ? sanitize_hex_color( $input['color'] ) : '';
 		$out['color']    = $color ? $color : $defaults['color'];
 		$out['floating'] = empty( $input['floating'] ) ? 0 : 1;
+
+		$out['button_image'] = isset( $input['button_image'] ) ? esc_url_raw( $input['button_image'] ) : '';
 
 		// Es torna a demanar el consentiment si canvia el codi o si es força.
 		$changed = ! empty( $input['reask'] );

@@ -3,7 +3,7 @@ Contributors: eb
 Tags: cookies, rgpd, gdpr, consent
 Requires at least: 5.9
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Per bloquejar un iframe posat a mà (YouTube, mapes...), fes servir data-cookies
 * El plugin no garanteix per si sol el compliment legal.
 
 == Changelog ==
+
+= 1.3.0 =
+* El botó flotant mostra una icona de galeta, o la imatge que triïs.
 
 = 1.2.0 =
 * Assistent de configuració pas a pas (Google Analytics, Google Ads i Meta Pixel).
