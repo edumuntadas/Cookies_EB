@@ -49,9 +49,11 @@
 	line-height: 1;
 	cursor: pointer;
 }
-.cookies-eb-floating,
-.cookies-eb-floating:hover,
-.cookies-eb-floating:focus {
+/* Els temes (p. ex. Hello Elementor) posen marc i fons a tots els botons. */
+button.cookies-eb-floating.cookies-eb-open,
+button.cookies-eb-floating.cookies-eb-open:hover,
+button.cookies-eb-floating.cookies-eb-open:focus,
+button.cookies-eb-floating.cookies-eb-open:active {
 	position: fixed;
 	z-index: 999998;
 	left: 12px;
@@ -59,13 +61,16 @@
 	width: 44px;
 	height: 44px;
 	min-width: 0;
+	min-height: 0;
 	margin: 0;
-	padding: 0;
-	background: none;
-	border: 0;
-	border-radius: 0;
-	box-shadow: none;
+	padding: 0 !important;
+	background: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
 	cursor: pointer;
 }
-.cookies-eb-floating:focus-visible { outline: 2px solid var(--cookies-eb-color); outline-offset: 2px; }
+button.cookies-eb-floating.cookies-eb-open:focus:not(:focus-visible) { outline: none !important; }
+button.cookies-eb-floating.cookies-eb-open:focus-visible { outline: 2px solid var(--cookies-eb-color); outline-offset: 2px; }
+button.cookies-eb-floating.cookies-eb-open[hidden] { display: none !important; }
 .cookies-eb-floating img { display: block; width: 44px; height: 44px; margin: 0; object-fit: contain; }
