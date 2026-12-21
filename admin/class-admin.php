@@ -84,6 +84,27 @@ class Cookies_EB_Admin {
 			<h1><img src="<?php echo esc_url( COOKIESEB_URL . 'assets/icon.svg' ); ?>" alt="" width="48" height="48" style="vertical-align:middle;margin-right:10px">Cookies_EB</h1>
 			<?php settings_errors(); ?>
 			<p>Enganxa a cada categoria el codi que ha d'esperar el consentiment i <strong>treu-lo del lloc on el tinguis ara</strong> (tema o altres plugins). Si no, es continuarà carregant sense permís.</p>
+			<details class="card" style="max-width:900px">
+				<summary style="cursor:pointer;font-weight:600">Com es configura: quins codis hi van i on</summary>
+				<p>Són els codis de seguiment que et donen serveis externs. S'enganxen sencers, des de <code>&lt;script&gt;</code> fins a <code>&lt;/script&gt;</code>.</p>
+				<table class="widefat striped">
+					<thead><tr><th>Si fas servir</th><th>El codi acostuma a contenir</th><th>Categoria</th></tr></thead>
+					<tbody>
+						<tr><td>Google Analytics</td><td><code>gtag/js</code> i <code>G-XXXXXXX</code></td><td>Analítiques</td></tr>
+						<tr><td>Meta (Facebook) Pixel</td><td><code>fbq('init', ...)</code></td><td>Màrqueting</td></tr>
+						<tr><td>Google Ads</td><td><code>AW-XXXXXXX</code></td><td>Màrqueting</td></tr>
+					</tbody>
+				</table>
+				<ol>
+					<li>Busca on tens ara cada codi: un plugin (Site Kit, MonsterInsights, un d'inserir codi a la capçalera) o les opcions del tema.</li>
+					<li>Desactiva'l allà. Si no, es continuarà carregant sense permís.</li>
+					<li>Enganxa'l al camp «Codi» de la seva categoria i desa.</li>
+					<li>Buida la memòria cau i comprova-ho en una finestra privada.</li>
+				</ol>
+				<p><strong>Si no fas servir cap codi</strong>, deixa els camps buits. Si la web només té cookies imprescindibles, potser no et cal el bàner. Revisa abans els vídeos i mapes incrustats, que també poden posar cookies.</p>
+				<p>Per bloquejar un iframe posat a mà, fes servir <code>data-cookies-eb-src</code> en lloc de <code>src</code>:</p>
+				<p><code>&lt;iframe data-cookies-eb="marketing" data-cookies-eb-src="https://www.youtube-nocookie.com/embed/ID"&gt;&lt;/iframe&gt;</code></p>
+			</details>
 			<?php if ( ! current_user_can( 'unfiltered_html' ) ) : ?>
 				<div class="notice notice-warning"><p>El teu usuari no pot editar els camps de codi.</p></div>
 			<?php endif; ?>
