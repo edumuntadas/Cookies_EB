@@ -109,7 +109,7 @@ defined( 'ABSPATH' ) || exit;
 			<li>Buida la memòria cau i obre la web en una finestra privada: ha de sortir el bàner.</li>
 			<li>Sense acceptar res, mira les cookies a les eines del navegador (Aplicació o Emmagatzematge): no hi ha d'haver <code>_ga</code> ni <code>_fbp</code>.</li>
 			<li>Accepta i comprova a Analytics o a Meta que arriben les visites.</li>
-			<li>Rebutja des del botó de la galeta i comprova que les cookies desapareixen.</li>
+			<li>Rebutja des de l'enllaç «Cookies» del final de la pàgina i comprova que les cookies desapareixen.</li>
 			<li>La política de cookies ha de dir quines cookies són, de qui, per a què serveixen i quant duren.</li>
 			<li>Si fas servir Tag Manager, revisa dins seu què carrega i en quina categoria el poses.</li>
 		</ol>

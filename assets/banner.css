@@ -18,7 +18,7 @@
 }
 #cookies-eb.cookies-eb--bottom { bottom: 12px; transform: translateX(-50%); }
 #cookies-eb.cookies-eb--center { top: 50%; transform: translate(-50%, -50%); }
-#cookies-eb[hidden], #cookies-eb [hidden], .cookies-eb-floating[hidden] { display: none !important; }
+#cookies-eb[hidden], #cookies-eb [hidden], .cookies-eb-footer[hidden] { display: none !important; }
 #cookies-eb p { margin: 0 0 12px; }
 #cookies-eb .cookies-eb-title { font-size: 18px; font-weight: 700; padding-right: 30px; }
 #cookies-eb a { color: var(--cookies-eb-color); text-decoration: underline; }
@@ -49,28 +49,10 @@
 	line-height: 1;
 	cursor: pointer;
 }
-/* Els temes (p. ex. Hello Elementor) posen marc i fons a tots els botons. */
-button.cookies-eb-floating.cookies-eb-open,
-button.cookies-eb-floating.cookies-eb-open:hover,
-button.cookies-eb-floating.cookies-eb-open:focus,
-button.cookies-eb-floating.cookies-eb-open:active {
-	position: fixed;
-	z-index: 999998;
-	left: 12px;
-	bottom: 12px;
-	width: 44px;
-	height: 44px;
-	min-width: 0;
-	min-height: 0;
-	margin: 0;
-	padding: 0 !important;
-	background: none !important;
-	border: 0 !important;
-	border-radius: 0 !important;
-	box-shadow: none !important;
-	cursor: pointer;
-}
-button.cookies-eb-floating.cookies-eb-open:focus:not(:focus-visible) { outline: none !important; }
-button.cookies-eb-floating.cookies-eb-open:focus-visible { outline: 2px solid var(--cookies-eb-color); outline-offset: 2px; }
-button.cookies-eb-floating.cookies-eb-open[hidden] { display: none !important; }
-.cookies-eb-floating img { display: block; width: 44px; height: 44px; margin: 0; object-fit: contain; }
+/* Enllaç al final de la pàgina, a la dreta. Els colors del tema no s'hi apliquen. */
+.cookies-eb-footer { clear: both; box-sizing: border-box; width: 100%; padding: 6px 16px; text-align: right; font-size: 13px; }
+.cookies-eb-footer a.cookies-eb-open,
+.cookies-eb-footer a.cookies-eb-open:hover,
+.cookies-eb-footer a.cookies-eb-open:focus,
+.cookies-eb-footer a.cookies-eb-open:visited { color: inherit !important; background: none !important; text-decoration: none; }
+.cookies-eb-footer a.cookies-eb-open:hover { text-decoration: underline; }

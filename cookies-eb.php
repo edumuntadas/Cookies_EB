@@ -3,7 +3,7 @@
  * Plugin Name:       Cookies_EB
  * Plugin URI:        https://elisabetblanch.com/cookies-eb/
  * Description:       Bàner de cookies senzill: bloqueja els scripts d'analítica i màrqueting fins que el visitant els accepta.
- * Version:           1.3.3
+ * Version:           1.4.0
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            EB
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COOKIESEB_VERSION', '1.3.3' );
+define( 'COOKIESEB_VERSION', '1.4.0' );
 define( 'COOKIESEB_FILE', __FILE__ );
 define( 'COOKIESEB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COOKIESEB_URL', plugin_dir_url( __FILE__ ) );

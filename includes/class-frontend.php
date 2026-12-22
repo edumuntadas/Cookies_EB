@@ -92,9 +92,7 @@ class Cookies_EB_Frontend {
 			</div>
 		</div>
 		<?php if ( $s['floating'] ) : ?>
-			<button type="button" class="cookies-eb-open cookies-eb-floating" style="--cookies-eb-color:<?php echo esc_attr( $s['color'] ); ?>" aria-label="<?php echo esc_attr( $s['reopen_label'] ); ?>" title="<?php echo esc_attr( $s['reopen_label'] ); ?>" hidden>
-				<img src="<?php echo esc_url( $s['button_image'] ? $s['button_image'] : COOKIESEB_URL . 'assets/cookie.svg' ); ?>" alt="" width="44" height="44">
-			</button>
+			<div class="cookies-eb-footer" hidden><a href="#cookies-eb" class="cookies-eb-open"><?php echo esc_html( $s['reopen_label'] ); ?></a></div>
 		<?php endif; ?>
 		<?php
 		foreach ( Cookies_EB_Settings::CATEGORIES as $cat ) {

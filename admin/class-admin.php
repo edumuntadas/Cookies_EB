@@ -158,7 +158,7 @@ class Cookies_EB_Admin {
 					$this->field( 'reject_label', 'Botó de rebutjar' );
 					$this->field( 'config_label', 'Botó de configurar' );
 					$this->field( 'save_label', 'Botó de desar' );
-					$this->field( 'reopen_label', 'Nom del botó per reobrir' );
+					$this->field( 'reopen_label', 'Text de l\'enllaç per reobrir' );
 					$this->field( 'necessary_title', 'Categoria necessària' );
 					$this->field( 'necessary_desc', 'Descripció', 3 );
 					?>
@@ -179,11 +179,10 @@ class Cookies_EB_Admin {
 						<p class="description">El text dels botons és blanc: tria un color fosc.</p></td>
 					</tr>
 					<tr>
-						<th scope="row">Botó flotant</th>
-						<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[floating]" value="1" <?php checked( $s['floating'], 1 ); ?>> Mostra un botó per canviar el consentiment</label>
+						<th scope="row">Enllaç al peu</th>
+						<td><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[floating]" value="1" <?php checked( $s['floating'], 1 ); ?>> Mostra al final de la pàgina un enllaç per canviar el consentiment</label>
 						<p class="description">Si el desactives, posa el shortcode [cookies_eb] o un enllaç a #cookies-eb al peu.</p></td>
 					</tr>
-					<?php $this->field( 'button_image', 'Imatge del botó (URL)', 0, 'Buit: una galeta. Per a una imatge teva, puja-la a Mèdia i enganxa aquí la seva adreça. Millor quadrada.' ); ?>
 					<tr>
 						<th scope="row"><label for="cookieseb-days">Dies de validesa</label></th>
 						<td><input type="number" id="cookieseb-days" name="<?php echo esc_attr( $name ); ?>[days]" min="1" max="730" value="<?php echo esc_attr( $s['days'] ); ?>"></td>

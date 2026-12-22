@@ -144,7 +144,7 @@
 		}
 		var panel = banner.querySelector( '.cookies-eb-categories' );
 		var close = banner.querySelector( '.cookies-eb-close' );
-		var floating = document.querySelector( '.cookies-eb-floating' );
+		var footer = document.querySelector( '.cookies-eb-footer' );
 		var configButton = banner.querySelector( '[data-action="config"]' );
 		var saveButton = banner.querySelector( '[data-action="save"]' );
 		var inputs = banner.querySelectorAll( 'input[value]' );
@@ -158,8 +158,8 @@
 
 		function toggle( visible ) {
 			banner.hidden = ! visible;
-			if ( floating ) {
-				floating.hidden = visible;
+			if ( footer ) {
+				footer.hidden = visible;
 			}
 		}
 
